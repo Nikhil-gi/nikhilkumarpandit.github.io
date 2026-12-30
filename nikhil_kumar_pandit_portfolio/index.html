@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nikhil Kumar Pandit — Tech Entrepreneur, Full-Stack Developer &amp; Operations Leader</title>
+  <meta name="description" content="Portfolio of Nikhil Kumar Pandit — BCA graduate, Online MBA candidate, full-stack web developer, and co-owner of ₹70L+ hospitality ventures in Dibrugarh, Assam." />
+  <style>
+    :root {
+      --bg: #09090b;
+      --bg-elevated: #111114;
+      --bg-card: #141418;
+      --bg-card-hover: #1a1a20;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --text-subtle: #71717a;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-soft: rgba(99, 102, 241, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --nav-bg: rgba(9, 9, 11, 0.78);
+      --hero-glow-1: rgba(99, 102, 241, 0.28);
+      --hero-glow-2: rgba(16, 185, 129, 0.22);
+      --avatar-shadow: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 24px rgba(99, 102, 241, 0.2));
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #fafafa;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f4f4f5;
+      --border: rgba(9, 9, 11, 0.09);
+      --border-strong: rgba(9, 9, 11, 0.18);
+      --text: #09090b;
+      --text-muted: #52525b;
+      --text-subtle: #71717a;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.1);
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      --nav-bg: rgba(250, 250, 250, 0.85);
+      --hero-glow-1: rgba(99, 102, 241, 0.18);
+      --hero-glow-2: rgba(16, 185, 129, 0.16);
+      --avatar-shadow: drop-shadow(0 20px 28px rgba(15, 23, 42, 0.22)) drop-shadow(0 0 18px rgba(79, 70, 229, 0.14));
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Background Grid & Glow */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        radial-gradient(circle at 18% 12%, var(--hero-glow-1), transparent 38%),
+        radial-gradient(circle at 82% 18%, var(--hero-glow-2), transparent 36%);
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--emerald));
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      border-radius: 10px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px var(--emerald-soft);
+    }
+
+    .hero-title {
+      font-size: clamp(2.25rem, 4.4vw, 3.6rem);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, var(--accent) 0%, #818cf8 45%, var(--emerald) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 14px;
+    }
+
+    .metric-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    /* Hero 3D Portrait Stage */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 430px;
+    }
+
+    .portrait-stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      border-radius: 32px;
+    }
+
+    .portrait-glow-indigo {
+      position: absolute;
+      width: 78%;
+      height: 78%;
+      left: 6%;
+      top: 10%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.36) 0%, transparent 70%);
+      filter: blur(36px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .portrait-glow-emerald {
+      position: absolute;
+      width: 70%;
+      height: 70%;
+      right: 4%;
+      bottom: 8%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.28) 0%, transparent 70%);
+      filter: blur(36px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .portrait-ring {
+      position: absolute;
+      inset: 10%;
+      border-radius: 50%;
+      border: 1px dashed var(--border-strong);
+      opacity: 0.5;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .portrait-img {
+      position: relative;
+      z-index: 2;
+      width: 96%;
+      height: 96%;
+      object-fit: contain;
+      object-position: bottom center;
+      filter: var(--avatar-shadow);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+      animation: floatY 6s ease-in-out infinite;
+      user-select: none;
+    }
+
+    .portrait-fallback {
+      position: relative;
+      z-index: 2;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 82%;
+      aspect-ratio: 1 / 1;
+      border-radius: 28px;
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-card);
+      padding: 24px;
+      gap: 10px;
+      color: var(--text-muted);
+    }
+
+    .portrait-fallback.visible {
+      display: flex;
+    }
+
+    .portrait-fallback-initials {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--accent), var(--emerald));
+      color: #fff;
+      font-size: 1.75rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .swap-btn {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 4;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--nav-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .portrait-stage:hover .swap-btn,
+    .swap-btn:focus-visible {
+      opacity: 1;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 660px;
+      font-size: 0.98rem;
+    }
+
+    /* Bento Grid (About & Pillars) */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .card-icon.emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .timeline-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px 26px;
+      position: relative;
+    }
+
+    .timeline-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-role {
+      font-size: 1.14rem;
+      font-weight: 700;
+    }
+
+    .timeline-org {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .timeline-list {
+      margin-top: 12px;
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .inline-link {
+      color: var(--emerald);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Projects */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      background: var(--bg-card-hover);
+    }
+
+    .project-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald);
+      margin-bottom: 8px;
+    }
+
+    .project-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .project-summary {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .skill-chip {
+      font-size: 0.83rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Education & Beyond */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .edu-item {
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .edu-degree {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .edu-school {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .edu-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--emerald);
+      margin-top: 4px;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.93rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea.form-control {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--text-subtle);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .modal-wide {
+      max-width: 860px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .modal-section {
+      margin-top: 16px;
+    }
+
+    .modal-section h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .modal-section p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .modal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ATS Resume Styling inside Modal */
+    .ats-sheet {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 12px;
+      padding: 32px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .ats-sheet h2 {
+      font-size: 1.5rem;
+      color: #09090b;
+      margin-bottom: 4px;
+    }
+
+    .ats-contact {
+      font-size: 0.84rem;
+      color: #4b5563;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #111827;
+    }
+
+    .ats-sec {
+      margin-top: 14px;
+    }
+
+    .ats-sec h3 {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #111827;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 3px;
+      margin-bottom: 8px;
+    }
+
+    .ats-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .ats-sheet ul {
+      padding-left: 18px;
+      margin-top: 4px;
+    }
+
+    .ats-sheet li {
+      margin-bottom: 3px;
+      color: #1f2937;
+    }
+
+    .ats-sheet a {
+      color: #4f46e5;
+      text-decoration: underline;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 200;
+      background: var(--bg-card);
+      border: 1px solid var(--emerald);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.will-animate {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .reveal.will-animate.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .hero-visual {
+        order: -1;
+        min-height: 320px;
+      }
+      .portrait-stage {
+        max-width: 340px;
+      }
+      .bento-grid,
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .contact-grid,
+      .two-col,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .bento-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .ats-sheet {
+        padding: 20px;
+      }
+    }
+
+    /* Print only the ATS Resume cleanly */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #resumeModal, #resumeModal * {
+        visibility: visible;
+      }
+      #resumeModal {
+        position: absolute;
+        inset: 0;
+        background: #fff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      #resumeModal .modal {
+        box-shadow: none;
+        border: none;
+        max-width: 100%;
+        max-height: none;
+        padding: 0;
+      }
+      #resumeModal .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">NP</span>
+        <span>Nikhil Kumar Pandit</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-secondary btn-sm" id="openResumeNav" type="button">Resume</button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero" style="border-top:none;">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>Open to Product, Tech Operations &amp; Full-Stack Roles</span>
+          </div>
+          <h1 class="hero-title">
+            Building <span class="gradient-text">Revenue-Driven Systems</span> &amp; Production Web Apps.
+          </h1>
+          <p class="hero-subtitle">
+            I’m <strong>Nikhil Kumar Pandit</strong> — a BCA graduate (GGSIPU), Online MBA candidate, and co-owner of two Dibrugarh hospitality ventures generating <strong>₹70L+ in gross revenue</strong>. I bridge hands-on P&amp;L operations with full-stack engineering and AI workflow automation.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <button type="button" class="btn btn-secondary" id="openResumeHero">View ATS Resume</button>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-value">₹70L+</div>
+              <div class="metric-label">12-Mo Gross Revenue</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">2</div>
+              <div class="metric-label">Active Consumer Ventures</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">4 PRs</div>
+              <div class="metric-label">Hacktoberfest Merged</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">Live</div>
+              <div class="metric-label">Firebase &amp; Razorpay Apps</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Portrait Stage -->
+        <div class="hero-visual">
+          <div class="portrait-stage" id="portraitStage">
+            <div class="portrait-glow-indigo"></div>
+            <div class="portrait-glow-emerald"></div>
+            <div class="portrait-ring"></div>
+
+            <img
+              id="heroPortrait"
+              class="portrait-img"
+              src="avatar.png"
+              alt="3D stylized portrait of Nikhil Kumar Pandit"
+            />
+
+            <div class="portrait-fallback" id="portraitFallback">
+              <div class="portrait-fallback-initials">NP</div>
+              <strong style="color:var(--text);">3D Portrait Ready</strong>
+              <span style="font-size:0.82rem;">Keep <code>avatar.png</code> in this folder or hover &amp; click <strong>Swap Image</strong> to preview locally.</span>
+            </div>
+
+            <input type="file" id="avatarUpload" accept="image/png,image/webp,image/jpeg" style="display:none;" />
+            <button type="button" class="swap-btn" id="swapBtn" title="Preview a local image">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              Swap Image
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Core Pillars -->
+    <section id="about" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Core Pillars</span>
+          <h2 class="section-title">Where Business Ownership Meets Software Engineering</h2>
+          <p class="section-desc">
+            Operating real-world hospitality businesses taught me to build software that solves margin leaks, eliminates aggregator dependency, and automates daily floor workflows.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="card">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            </div>
+            <h3>Full-Stack Product Delivery</h3>
+            <p>Shipping production web applications with HTML5, CSS3, JavaScript, Firebase Realtime Database, Razorpay payments, and custom Netlify/Hostinger deployments.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon emerald">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg>
+            </div>
+            <h3>Operations &amp; P&amp;L Leadership</h3>
+            <p>Scaled Royal Handi Mutton and Royal Heritage Homes past ₹70,00,000 in 12-month gross revenue through structured SOPs, inventory tracking, and team management.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </div>
+            <h3>AI Workflow &amp; Growth Systems</h3>
+            <p>Leveraging generative AI for rapid prototyping, automated stock/profit calculators, SEO sitemaps, and targeted Meta Ads campaigns that convert local demand directly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Ventures -->
+    <section id="experience" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Experience &amp; Ventures</span>
+          <h2 class="section-title">Execution Track Record</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-top">
+              <div>
+                <div class="timeline-role">Co-Owner — Operations &amp; Systems Lead</div>
+                <div class="timeline-org">Royal Handi Mutton &amp; Royal Heritage Homes · Dibrugarh, Assam</div>
+              </div>
+              <span class="timeline-date">2025 – Present</span>
+            </div>
+            <ul class="timeline-list">
+              <li>Generated over <strong>₹70,00,000+ in combined gross revenue</strong> across 12 months of hospitality and restaurant operations while onboarding a floor manager to delegate daily execution.</li>
+              <li>Built and launched the live direct-ordering platform (<a class="inline-link" href="https://royalhandimutton.in/" target="_blank" rel="noopener noreferrer">royalhandimutton.in</a>) with Firebase Realtime Database, Razorpay checkout, scheduled 12 PM–10 PM ordering windows, and automated refund/status workflows to cut third-party aggregator commissions.</li>
+              <li>Engineered the real-time <strong>RHM Admin Stock &amp; Profit Calculator</strong> (<a class="inline-link" href="https://rhm-nikhil.netlify.app/" target="_blank" rel="noopener noreferrer">rhm-nikhil.netlify.app</a>) synced with Firebase to track daily inventory, COGS, and net margins.</li>
+              <li>Initiated Udyam MSME registration for Royal Heritage Homes and led local Meta Ads &amp; short-form video campaigns.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-top">
+              <div>
+                <div class="timeline-role">Web Development Intern</div>
+                <div class="timeline-org">Aroxbit LLP · New Delhi</div>
+              </div>
+              <span class="timeline-date">Jun 2024 – Aug 2024</span>
+            </div>
+            <ul class="timeline-list">
+              <li>Implemented responsive frontend UI features and improved cross-device layout consistency across client web applications.</li>
+              <li>Contributed to an internal employee management dashboard, resolved frontend/UI bugs, and participated in collaborative Git code reviews.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-top">
+              <div>
+                <div class="timeline-role">Founder &amp; Digital Creator</div>
+                <div class="timeline-org">Dibrugarh Turf Mates (@dibrugarhturfmates) &amp; Fitness Content</div>
+              </div>
+              <span class="timeline-date">2025 – Present</span>
+            </div>
+            <ul class="timeline-list">
+              <li>Founded an amateur turf football community in Dibrugarh to organize local matches and connect players.</li>
+              <li>Produced short-form fitness and lifestyle Instagram Reels, collaborating with national wellness brands including Guardian Healthcare Services (GNC India).</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Selected Work</span>
+          <h2 class="section-title">Production Apps, 3D Web &amp; Core CS</h2>
+          <p class="section-desc">Click any project card to inspect the engineering challenge, architecture, and live deployment.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Project categories">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="production" type="button">Production Apps</button>
+          <button class="filter-btn" data-filter="3d-oss" type="button">3D &amp; Open Source</button>
+          <button class="filter-btn" data-filter="core-cs" type="button">Core CS</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Skills & Certifications -->
+    <section id="skills" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Technical &amp; Business Stack</span>
+          <h2 class="section-title">Skills &amp; Certifications</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="card">
+            <h3>Languages &amp; Core Computer Science</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">Java</span>
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">C++</span>
+              <span class="skill-chip">JavaScript (ES6+)</span>
+              <span class="skill-chip">Object-Oriented Programming</span>
+              <span class="skill-chip">SQL &amp; MySQL</span>
+              <span class="skill-chip">PHP</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Web, Cloud &amp; Production Tooling</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">HTML5 &amp; CSS3</span>
+              <span class="skill-chip">Firebase Realtime DB</span>
+              <span class="skill-chip">Razorpay Integration</span>
+              <span class="skill-chip">Netlify &amp; Hostinger DNS</span>
+              <span class="skill-chip">Git &amp; GitHub</span>
+              <span class="skill-chip">Linux</span>
+              <span class="skill-chip">Three.js</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Business Operations &amp; Growth</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">P&amp;L &amp; Unit Economics</span>
+              <span class="skill-chip">SOP &amp; Workflow Automation</span>
+              <span class="skill-chip">AI-Assisted Prototyping</span>
+              <span class="skill-chip">Meta Ads Manager</span>
+              <span class="skill-chip">SEO &amp; Direct-to-Consumer Funnels</span>
+              <span class="skill-chip">Vendor &amp; Team Management</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Verified Certifications &amp; Languages</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">Responsive Web Design — freeCodeCamp</span>
+              <span class="skill-chip">Python for Beginners — Microsoft</span>
+              <span class="skill-chip">English (Fluent)</span>
+              <span class="skill-chip">Hindi (Fluent)</span>
+              <span class="skill-chip">Assamese (Fluent)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Beyond -->
+    <section id="education" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Background</span>
+          <h2 class="section-title">Education &amp; Beyond the Code</h2>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3 style="margin-bottom:14px;">Academic Foundation</h3>
+            <div class="edu-list">
+              <div class="edu-item">
+                <div class="edu-degree">Master of Business Administration (Online MBA)</div>
+                <div class="edu-school">Business Operations &amp; Management Track</div>
+                <div class="edu-meta">In Progress (2026) · Planning Offline MCA Next</div>
+              </div>
+              <div class="edu-item">
+                <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+                <div class="edu-school">Institute of Innovation in Technology and Management (GGSIPU), New Delhi</div>
+                <div class="edu-meta">Graduated 2025 · CGPA: 7.5</div>
+              </div>
+              <div class="edu-item">
+                <div class="edu-degree">Senior Secondary (CBSE Class 12 — Commerce with Mathematics)</div>
+                <div class="edu-school">Vivekananda Kendra Vidyalaya, Dibrugarh, Assam</div>
+                <div class="edu-meta">Completed 2021 · 84.8%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:14px;">Beyond the Code</h3>
+            <div class="edu-list">
+              <div class="edu-item">
+                <div class="edu-degree">Strength &amp; Hypertrophy Training</div>
+                <div class="edu-school">Consistent 5-day/week gym regimen paired with structured high-protein nutrition and fitness content creation.</div>
+              </div>
+              <div class="edu-item">
+                <div class="edu-degree">Dibrugarh Turf Mates &amp; Sports</div>
+                <div class="edu-school">Organizing local turf football matches and following international football &amp; cricket.</div>
+              </div>
+              <div class="edu-item">
+                <div class="edu-degree">Custom PC Hardware &amp; Motorcycling</div>
+                <div class="edu-school">Building and upgrading custom desktop rigs (AIO cooling, airflow tuning) and riding &amp; maintaining a TVS Ronin.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Get In Touch</span>
+          <h2 class="section-title">Let’s Build Something High-Impact</h2>
+          <p class="section-desc">
+            Available for Associate Product Manager, Business/Tech Operations, and Full-Stack Web Developer roles, as well as select consulting collaborations.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card">
+            <h3>Direct Details</h3>
+            <p style="margin-top:8px;">Based in <strong>Dibrugarh, Assam</strong> &amp; <strong>New Delhi, India</strong>. Fluent in English, Hindi, and Assamese.</p>
+            <div class="edu-list" style="margin-top:18px;">
+              <div class="edu-item">
+                <div class="edu-degree">Live Production Systems</div>
+                <div class="edu-school">
+                  <a class="inline-link" href="https://royalhandimutton.in/" target="_blank" rel="noopener noreferrer">royalhandimutton.in</a> ·
+                  <a class="inline-link" href="https://rhm-nikhil.netlify.app/" target="_blank" rel="noopener noreferrer">rhm-nikhil.netlify.app</a>
+                </div>
+              </div>
+              <div class="edu-item">
+                <div class="edu-degree">Community</div>
+                <div class="edu-school">@dibrugarhturfmates · Instagram Fitness &amp; Lifestyle</div>
+              </div>
+            </div>
+            <div style="margin-top:18px;">
+              <button type="button" class="btn btn-secondary" id="openResumeContact">Open Printable ATS Resume</button>
+            </div>
+          </div>
+
+          <form class="card" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="cName">Your Name</label>
+              <input class="form-control" id="cName" type="text" placeholder="Jane Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="cEmail">Email Address</label>
+              <input class="form-control" id="cEmail" type="email" placeholder="jane@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="cMessage">Message</label>
+              <textarea class="form-control" id="cMessage" placeholder="Tell me about the role or project..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Nikhil Kumar Pandit. Built with zero dependencies.</span>
+      <span>Dibrugarh, Assam &amp; New Delhi, India</span>
+    </div>
+  </footer>
+
+  <!-- Project Case Study Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="project-cat" id="pmCat"></div>
+          <h3 id="pmTitle" style="font-size:1.35rem; font-weight:800;"></h3>
+        </div>
+        <button class="icon-btn" id="closeProjectModal" type="button" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="tag-row" id="pmTags"></div>
+      <div class="modal-section">
+        <h4>The Challenge</h4>
+        <p id="pmChallenge"></p>
+      </div>
+      <div class="modal-section">
+        <h4>Solution &amp; Architecture</h4>
+        <p id="pmSolution"></p>
+      </div>
+      <div class="modal-section">
+        <h4>Impact</h4>
+        <p id="pmImpact"></p>
+      </div>
+      <div class="modal-links" id="pmLinks"></div>
+    </div>
+  </div>
+
+  <!-- ATS Resume Modal -->
+  <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
+    <div class="modal modal-wide">
+      <div class="modal-header no-print">
+        <div>
+          <div class="project-cat">ATS-Friendly Single-Column Format</div>
+          <h3 id="resumeTitle" style="font-size:1.25rem; font-weight:800;">Nikhil Kumar Pandit — Resume</h3>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-primary btn-sm" id="printResumeBtn">Print / Save as PDF</button>
+          <button class="icon-btn" id="closeResumeModal" type="button" aria-label="Close resume modal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="ats-sheet">
+        <h2>NIKHIL KUMAR PANDIT</h2>
+        <div class="ats-contact">
+          Dibrugarh, Assam &amp; New Delhi, India | English, Hindi, Assamese |
+          Live Apps: <a href="https://royalhandimutton.in/" target="_blank" rel="noopener noreferrer">royalhandimutton.in</a> ·
+          <a href="https://rhm-nikhil.netlify.app/" target="_blank" rel="noopener noreferrer">rhm-nikhil.netlify.app</a>
+        </div>
+
+        <div class="ats-sec">
+          <h3>Professional Summary</h3>
+          <p>Results-oriented BCA graduate (GGSIPU) and Online MBA candidate with hands-on experience scaling consumer hospitality businesses past ₹70L+ in 12-month gross revenue. Proven ability to bridge business operations, P&amp;L ownership, and AI workflow automation with production full-stack web development (JavaScript, Firebase, Razorpay, Java, Python).</p>
+        </div>
+
+        <div class="ats-sec">
+          <h3>Experience</h3>
+          <div class="ats-row">
+            <span>Co-Owner, Business Operations &amp; Systems Lead — Royal Handi Mutton &amp; Royal Heritage Homes</span>
+            <span>2025 – Present</span>
+          </div>
+          <ul>
+            <li>Directed operations, unit economics, and digital growth across two hospitality ventures in Dibrugarh, generating ₹70,00,000+ in combined gross revenue over 12 months.</li>
+            <li>Built and launched a custom Firebase-synced direct-ordering web application (royalhandimutton.in) with Razorpay payment integration, scheduled ordering hours, and live menu availability toggles to eliminate aggregator commissions.</li>
+            <li>Engineered the real-time RHM Admin Stock &amp; Profit Calculator (https://rhm-nikhil.netlify.app/) for daily inventory reconciliation and margin tracking.</li>
+            <li>Standardized floor SOPs, hired and trained an on-site manager, and initiated Udyam MSME registration.</li>
+          </ul>
+
+          <div class="ats-row">
+            <span>Web Development Intern — Aroxbit LLP, New Delhi</span>
+            <span>Jun 2024 – Aug 2024</span>
+          </div>
+          <ul>
+            <li>Developed responsive frontend UI modules, resolved cross-browser bugs, and contributed to an internal employee management dashboard.</li>
+            <li>Participated in Git/GitHub code reviews and agile debugging workflows.</li>
+          </ul>
+        </div>
+
+        <div class="ats-sec">
+          <h3>Key Projects</h3>
+          <ul>
+            <li><strong>Royal Handi Mutton Direct Ordering App:</strong> Live client ordering portal with Firebase Realtime DB, Razorpay checkout, order history, and Netlify/Hostinger deployment (royalhandimutton.in).</li>
+            <li><strong>RHM Admin Stock &amp; Profit Calculator:</strong> Real-time daily inventory and net-profit dashboard powered by Firebase Realtime Database (https://rhm-nikhil.netlify.app/).</li>
+            <li><strong>SK Infrastructure 3D Corporate Website:</strong> Interactive Three.js architectural web showcase with camera presets and 3D massing explorer.</li>
+            <li><strong>Hacktoberfest 2024:</strong> Contributed 4 merged pull requests to open-source web repositories.</li>
+            <li><strong>Java Library Management System &amp; Python Weather App:</strong> Core CS applications built with Java OOP/MySQL and Python REST APIs.</li>
+          </ul>
+        </div>
+
+        <div class="ats-sec">
+          <h3>Education &amp; Certifications</h3>
+          <ul>
+            <li><strong>Online MBA</strong> (In Progress, 2026) — Business Administration &amp; Management</li>
+            <li><strong>BCA (7.5 CGPA)</strong> — Institute of Innovation in Technology and Management (GGSIPU), New Delhi (2025)</li>
+            <li><strong>Class 12 CBSE (84.8%, Commerce with Mathematics)</strong> — Vivekananda Kendra Vidyalaya, Dibrugarh (2021)</li>
+            <li><strong>Certifications:</strong> Responsive Web Design (freeCodeCamp), Python for Beginners (Microsoft)</li>
+          </ul>
+        </div>
+
+        <div class="ats-sec">
+          <h3>Technical &amp; Business Skills</h3>
+          <p><strong>Programming &amp; Web:</strong> Java, Python, C++, JavaScript, HTML5, CSS3, PHP, SQL, MySQL, OOP, Three.js · <strong>Cloud &amp; Tools:</strong> Firebase Realtime DB, Razorpay API, Git/GitHub, Netlify, Hostinger, Linux · <strong>Operations &amp; Growth:</strong> P&amp;L Management, SOP Automation, AI Workflow Automation, Meta Ads Manager.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const PROJECTS = [
+        {
+          id: "rhm-direct",
+          category: "production",
+          categoryLabel: "Production App",
+          title: "Royal Handi Mutton — Direct Ordering Platform",
+          summary: "Full-stack direct-to-consumer restaurant ordering web app with live Firebase menu toggles, Razorpay checkout, and order tracking.",
+          tags: ["JavaScript", "Firebase RTDB", "Razorpay", "Netlify", "Hostinger"],
+          challenge: "High third-party food aggregator commissions were eroding restaurant margins on repeat local orders in Dibrugarh.",
+          solution: "Built a mobile-first ordering portal separated cleanly from the showcase menu, featuring live 12 PM–10 PM ordering windows, admin availability toggles, customer location capture, Razorpay payments, and automated cancellation/status sync.",
+          impact: "Deployed live on a custom domain (royalhandimutton.in) with sitemap SEO, enabling direct commission-free ordering.",
+          liveUrl: "https://royalhandimutton.in/",
+          repoUrl: null
+        },
+        {
+          id: "rhm-admin",
+          category: "production",
+          categoryLabel: "Production App",
+          title: "RHM Admin Stock & Profit Calculator",
+          summary: "Real-time daily inventory, COGS, and net-profit calculator synced across devices via Firebase Realtime Database.",
+          tags: ["HTML5/CSS3", "JavaScript", "Firebase RTDB", "Netlify"],
+          challenge: "Manual end-of-day stock reconciliation and margin tracking were slow and prone to calculation errors.",
+          solution: "Engineered a lightweight admin web app connected to Firebase Realtime Database that instantly computes daily ingredient usage, revenue splits, and net profit.",
+          impact: "Reduced daily closing oversight time and created a repeatable financial audit trail for restaurant partners.",
+          liveUrl: "https://rhm-nikhil.netlify.app/",
+          repoUrl: null
+        },
+        {
+          id: "sk-infra-3d",
+          category: "3d-oss",
+          categoryLabel: "3D Web Experience",
+          title: "SK Infrastructure — 3D Corporate Website",
+          summary: "Interactive 3D architectural web showcase built with Three.js featuring camera presets and a 3D massing explorer.",
+          tags: ["Three.js", "WebGL", "JavaScript", "UI/UX"],
+          challenge: "Traditional static real-estate brochures failed to convey spatial scale for Dibrugarh projects like Aradhya, Prestige Spaces, and Mayur Residency.",
+          solution: "Designed a responsive single-file Three.js showcase with smooth orbital camera presets, interactive massing views, and clean corporate navigation.",
+          impact: "Elevated brand presentation with interactive 3D exploration right in the browser.",
+          liveUrl: null,
+          repoUrl: null
+        },
+        {
+          id: "hacktoberfest-2024",
+          category: "3d-oss",
+          categoryLabel: "Open Source",
+          title: "Hacktoberfest 2024 Contributions",
+          summary: "Four merged pull requests across open-source web repositories during DigitalOcean's Hacktoberfest 2024.",
+          tags: ["Git", "GitHub", "HTML/CSS", "JavaScript"],
+          challenge: "Navigating unfamiliar production codebases and adhering strictly to maintainer contribution standards.",
+          solution: "Identified UI/functional issues, submitted clean modular patches, and iterated through peer code reviews.",
+          impact: "4 pull requests successfully reviewed and merged into community web projects.",
+          liveUrl: null,
+          repoUrl: null
+        },
+        {
+          id: "java-lms",
+          category: "core-cs",
+          categoryLabel: "Core CS",
+          title: "Java Library Management System",
+          summary: "Object-oriented catalog, member borrowing, and fine-calculation system backed by relational SQL storage.",
+          tags: ["Java", "OOP", "SQL", "MySQL"],
+          challenge: "Designing a clean, maintainable architecture for tracking book inventory, due dates, and user borrowing history.",
+          solution: "Applied core OOP principles (encapsulation, modular DAO classes) paired with normalized MySQL tables for reliable CRUD operations.",
+          impact: "Demonstrated strong foundational software engineering and relational database modeling.",
+          liveUrl: null,
+          repoUrl: null
+        },
+        {
+          id: "python-weather",
+          category: "core-cs",
+          categoryLabel: "Core CS",
+          title: "Python Weather Application",
+          summary: "Lightweight Python application fetching and presenting real-time meteorological metrics via REST APIs.",
+          tags: ["Python", "REST API", "JSON"],
+          challenge: "Handling live API responses, city lookup edge cases, and clear data presentation cleanly.",
+          solution: "Built a structured Python client with graceful error handling and clean metric formatting.",
+          impact: "Strengthened practical Python scripting and API integration fundamentals.",
+          liveUrl: null,
+          repoUrl: null
+        }
+      ];
+
+      // Year
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Theme Toggle
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const iconSun = document.getElementById("iconSun");
+      const iconMoon = document.getElementById("iconMoon");
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        if (iconSun && iconMoon) {
+          iconSun.style.display = theme === "dark" ? "block" : "none";
+          iconMoon.style.display = theme === "light" ? "block" : "none";
+        }
+        try { localStorage.setItem("np_theme", theme); } catch (e) {}
+      }
+
+      let savedTheme = "dark";
+      try {
+        savedTheme = localStorage.getItem("np_theme") || "dark";
+      } catch (e) {}
+      applyTheme(savedTheme);
+
+      if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+          const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          applyTheme(next);
+        });
+      }
+
+      // 3D Portrait Fallback & Local Image Swapper
+      const heroPortrait = document.getElementById("heroPortrait");
+      const portraitFallback = document.getElementById("portraitFallback");
+      const swapBtn = document.getElementById("swapBtn");
+      const avatarUpload = document.getElementById("avatarUpload");
+
+      if (heroPortrait && portraitFallback) {
+        heroPortrait.addEventListener("error", () => {
+          heroPortrait.style.display = "none";
+          portraitFallback.classList.add("visible");
+        });
+        heroPortrait.addEventListener("load", () => {
+          heroPortrait.style.display = "block";
+          portraitFallback.classList.remove("visible");
+        });
+      }
+
+      if (swapBtn && avatarUpload && heroPortrait) {
+        swapBtn.addEventListener("click", () => avatarUpload.click());
+        avatarUpload.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const url = URL.createObjectURL(file);
+          heroPortrait.src = url;
+          showToast("Previewing local portrait image.");
+        });
+      }
+
+      // Render Projects
+      const grid = document.getElementById("projectsGrid");
+      const filterBtns = document.querySelectorAll(".filter-btn");
+
+      function renderProjects(filter) {
+        if (!grid) return;
+        const list = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+        grid.innerHTML = "";
+        list.forEach((p) => {
+          const card = document.createElement("article");
+          card.className = "project-card";
+          card.tabIndex = 0;
+          card.setAttribute("role", "button");
+          card.innerHTML = `
+            <div>
+              <div class="project-cat">${p.categoryLabel}</div>
+              <h3 class="project-title">${p.title}</h3>
+              <p class="project-summary">${p.summary}</p>
+            </div>
+            <div>
+              <div class="tag-row" style="margin-bottom:14px;">
+                ${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
+              </div>
+              <div class="project-footer">
+                <span>View Case Study</span>
+                <span>→</span>
+              </div>
+            </div>
+          `;
+          card.addEventListener("click", () => openProjectModal(p));
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openProjectModal(p);
+            }
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderProjects(btn.getAttribute("data-filter") || "all");
+        });
+      });
+
+      renderProjects("all");
+
+      // Project Modal
+      const projectModal = document.getElementById("projectModal");
+      const closeProjectModalBtn = document.getElementById("closeProjectModal");
+
+      function openProjectModal(p) {
+        if (!projectModal) return;
+        document.getElementById("pmCat").textContent = p.categoryLabel;
+        document.getElementById("pmTitle").textContent = p.title;
+        document.getElementById("pmTags").innerHTML = p.tags.map((t) => `<span class="tag">${t}</span>`).join("");
+        document.getElementById("pmChallenge").textContent = p.challenge;
+        document.getElementById("pmSolution").textContent = p.solution;
+        document.getElementById("pmImpact").textContent = p.impact;
+
+        const linksEl = document.getElementById("pmLinks");
+        linksEl.innerHTML = "";
+        let hasLinks = false;
+        if (p.liveUrl) {
+          hasLinks = true;
+          const a = document.createElement("a");
+          a.href = p.liveUrl;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.className = "btn btn-primary btn-sm";
+          a.textContent = "Open Live App ↗";
+          linksEl.appendChild(a);
+        }
+        if (p.repoUrl) {
+          hasLinks = true;
+          const a = document.createElement("a");
+          a.href = p.repoUrl;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.className = "btn btn-secondary btn-sm";
+          a.textContent = "View Repository ↗";
+          linksEl.appendChild(a);
+        }
+        linksEl.style.display = hasLinks ? "flex" : "none";
+
+        projectModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeAllModals() {
+        document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+        document.body.style.overflow = "";
+      }
+
+      if (closeProjectModalBtn) closeProjectModalBtn.addEventListener("click", closeAllModals);
+
+      // Resume Modal
+      const resumeModal = document.getElementById("resumeModal");
+      const openResumeTriggers = ["openResumeNav", "openResumeHero", "openResumeContact"];
+      openResumeTriggers.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && resumeModal) {
+          el.addEventListener("click", () => {
+            resumeModal.classList.add("open");
+            document.body.style.overflow = "hidden";
+          });
+        }
+      });
+
+      const closeResumeModalBtn = document.getElementById("closeResumeModal");
+      if (closeResumeModalBtn) closeResumeModalBtn.addEventListener("click", closeAllModals);
+
+      const printResumeBtn = document.getElementById("printResumeBtn");
+      if (printResumeBtn) {
+        printResumeBtn.addEventListener("click", () => window.print());
+      }
+
+      document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+        backdrop.addEventListener("click", (e) => {
+          if (e.target === backdrop) closeAllModals();
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeAllModals();
+      });
+
+      // Contact Form + Toast
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3200);
+      }
+
+      const contactForm = document.getElementById("contactForm");
+      if (contactForm) {
+        contactForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("cName").value.trim();
+          const email = document.getElementById("cEmail").value.trim();
+          const message = document.getElementById("cMessage").value.trim();
+          if (!name || !email || !email.includes("@") || !message) {
+            showToast("Please fill in your name, valid email, and message.");
+            return;
+          }
+          contactForm.reset();
+          showToast("Thanks, " + name + "! Your message has been recorded.");
+        });
+      }
+
+      // Safe Scroll Reveal
+      if ("IntersectionObserver" in window) {
+        const reveals = document.querySelectorAll(".reveal");
+        reveals.forEach((el) => el.classList.add("will-animate"));
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        reveals.forEach((el) => io.observe(el));
+      }
+    })();
+  </script>
+</body>
+</html>
